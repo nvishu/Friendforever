@@ -21,6 +21,8 @@
   --ink:       #3A1B0B;
   --cream:     #FFF3DC;
   --leaf:      #6B8E4E;
+  --teal:      #2BB8A6;
+  --grape:     #9C6ADE;
   --border:    rgba(255,196,92,0.28);
 }
 html,body{ overflow-x:hidden; }
@@ -28,6 +30,7 @@ body{
   background:
     radial-gradient(ellipse 900px 600px at 20% 0%, rgba(255,159,28,0.16), transparent 60%),
     radial-gradient(ellipse 900px 700px at 85% 100%, rgba(230,57,80,0.14), transparent 60%),
+    radial-gradient(ellipse 700px 500px at 88% 6%, rgba(156,106,222,0.11), transparent 55%),
     linear-gradient(160deg, var(--bg-deep-2), var(--bg-deep) 60%);
   color:var(--cream);
   font-family:'Nunito Sans',sans-serif;
@@ -57,6 +60,8 @@ a{ color:inherit; }
 .garland span:nth-child(odd){ margin-top:7px; animation-delay:.25s; }
 .garland span:nth-child(3n){ margin-top:2px; animation-delay:.55s; }
 .garland span:nth-child(4n){ animation-delay:.8s; }
+.garland span:nth-child(5n){ background:radial-gradient(circle at 35% 35%, #6fe0cf, var(--teal) 62%, var(--leaf) 100%); box-shadow:0 0 7px rgba(43,184,166,0.55); }
+.garland span:nth-child(7n){ background:radial-gradient(circle at 35% 35%, #c9a6ff, var(--grape) 62%, var(--poppy) 100%); box-shadow:0 0 7px rgba(156,106,222,0.55); }
 @keyframes garlandBob{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-5px); } }
 
 /* ═══════════════════════════════════════════════════════
@@ -247,7 +252,7 @@ body.alarm-active #redAlertOverlay{ animation:alarmFlash .45s ease-in-out infini
 .check-row:last-child{ border-bottom:none; }
 .check-row.resolved{ opacity:1; }
 .check-icon{ font-size:1.05rem; width:22px; text-align:center; flex-shrink:0; }
-.check-label{ flex:1; color:rgba(255,243,220,0.85); }
+.check-label{ flex:1; min-width:0; color:rgba(255,243,220,0.85); }
 .check-verdict{
   font-family:'Baloo 2',sans-serif; font-weight:700; font-size:.78rem; letter-spacing:.4px;
   color:var(--leaf); text-transform:uppercase; text-align:right; opacity:0; transform:scale(.8);
@@ -290,11 +295,42 @@ body.alarm-active #redAlertOverlay{ animation:alarmFlash .45s ease-in-out infini
 .gdot.active{ background:var(--marigold); transform:scale(1.3); }
 
 /* ═══════════════════════════════════════════════════════
+   SCENE · FRIENDSHIP WRAPPED
+═══════════════════════════════════════════════════════ */
+.wrapped-card{
+  width:min(280px,62vw); aspect-ratio:1/1; border-radius:24px; flex-shrink:0;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px;
+  box-shadow:0 24px 50px rgba(0,0,0,0.45); border:2px solid rgba(255,255,255,0.28);
+  padding:26px; text-align:center; transition:background .35s ease;
+}
+.wrapped-num{ font-family:'Baloo 2',sans-serif; font-weight:800; font-size:clamp(2.1rem,8vw,2.9rem); color:#fff; text-shadow:0 4px 16px rgba(0,0,0,0.3); }
+.wrapped-label{ font-size:.95rem; color:rgba(255,255,255,0.95); font-weight:700; line-height:1.4; }
+.wdots{ display:flex; gap:6px; justify-content:center; flex-wrap:wrap; margin-bottom:26px; }
+.wdot{ width:8px; height:8px; border-radius:50%; background:rgba(255,210,63,0.25); cursor:pointer; transition:all .25s ease; }
+.wdot.active{ background:var(--marigold); transform:scale(1.3); }
+
+/* ═══════════════════════════════════════════════════════
    SCENE 9 · FINALE
 ═══════════════════════════════════════════════════════ */
 .finale-msg{ text-align:left; font-size:clamp(1rem,2.6vw,1.12rem); line-height:1.85; color:rgba(255,243,220,0.92); margin:22px 0 8px; }
 .finale-msg p{ margin-bottom:14px; }
 .finale-sign{ font-family:'Kalam',cursive; font-size:1.5rem; color:var(--sunflower); text-align:right; margin:10px 0 30px; }
+
+/* ═══════════════════════════════════════════════════════
+   SCENE · CERTIFICATE
+═══════════════════════════════════════════════════════ */
+.cert-card{
+  background:var(--paper); color:var(--ink); border-radius:22px; padding:34px 28px; margin:20px 0 30px;
+  box-shadow:0 30px 70px rgba(0,0,0,0.4); border:3px double var(--marigold); text-align:center;
+}
+.cert-seal{ font-size:2.6rem; display:block; margin-bottom:10px; }
+.cert-line{ font-size:.92rem; color:#6b4a30; line-height:1.65; margin-bottom:10px; }
+.cert-name{ font-family:'Kalam',cursive; font-size:1.9rem; color:var(--poppy); margin-bottom:10px; }
+.cert-details{ display:grid; grid-template-columns:1fr 1fr; gap:14px; text-align:left; margin:20px 0 6px; padding-top:18px; border-top:1.5px dashed #d9b06a; }
+.cert-details div{ display:flex; flex-direction:column; gap:3px; }
+.cert-details span{ font-size:.68rem; text-transform:uppercase; letter-spacing:1px; color:#a97c4f; }
+.cert-details strong{ font-family:'Baloo 2',sans-serif; font-size:.92rem; color:var(--ink); }
+.cert-sign{ font-family:'Kalam',cursive; font-size:1.05rem; color:#6b4a30; margin-top:16px; }
 
 /* ═══════════════════════════════════════════════════════
    SCENE 10 · GAME
@@ -392,6 +428,20 @@ body.modal-open{ overflow:hidden; }
   .scene{ padding:82px 16px 90px; }
   #redBigButton{ width:145px; height:145px; }
   .modal-card{ padding:30px 22px; }
+  .cert-details{ grid-template-columns:1fr; }
+  .cert-card{ padding:26px 20px; }
+  .check-row{ font-size:.85rem; gap:8px; }
+  .check-verdict{ font-size:.7rem; }
+  .tab-btn{ padding:11px 14px; font-size:.85rem; }
+  .gnav{ width:38px; height:38px; font-size:1.05rem; }
+}
+
+@media (max-width:380px){
+  .scene{ padding:78px 14px 86px; }
+  .exhibit-grid{ gap:6px; }
+  #redBigButton{ width:128px; height:128px; }
+  .cert-card{ padding:24px 16px; }
+  .btn{ padding:13px 26px; font-size:.92rem; }
 }
 
 /* ═══════════════════════════════════════════════════════
@@ -534,6 +584,7 @@ body.modal-open{ overflow:hidden; }
       <h1 class="scene-title">You know way too much.</h1>
       <p class="result-quote">Unfortunately, we are now friends for life.</p>
       <p class="scene-note">Effective immediately. No appeals process.</p>
+      <button class="btn btn-primary" id="resultNextBtn" style="margin-top:26px;">Next →</button>
     </div>
   </section>
 
@@ -556,6 +607,25 @@ body.modal-open{ overflow:hidden; }
     </div>
   </section>
 
+  <!-- SCENE · FRIENDSHIP WRAPPED -->
+  <section class="scene" id="scene-wrapped">
+    <div class="scene-inner">
+      <p class="eyebrow">Friendship Wrapped</p>
+      <h1 class="scene-title">Your Friendship, Wrapped 🎧</h1>
+      <p class="scene-sub">We ran some very official numbers. No peer review was involved.</p>
+      <div class="gallery-wrap">
+        <button class="gnav" id="wrappedPrev" aria-label="Previous stat">‹</button>
+        <div class="wrapped-card" id="wrappedCard">
+          <p class="wrapped-num" id="wrappedNum">1,247</p>
+          <p class="wrapped-label" id="wrappedLabel">Messages that just said 'lol' or 'bro'</p>
+        </div>
+        <button class="gnav" id="wrappedNext" aria-label="Next stat">›</button>
+      </div>
+      <div class="wdots" id="wrappedDots"></div>
+      <button class="btn btn-primary" id="wrappedContinue">Continue →</button>
+    </div>
+  </section>
+
   <!-- SCENE 9 · FINALE -->
   <section class="scene" id="scene-finale">
     <div class="scene-inner">
@@ -567,11 +637,33 @@ body.modal-open{ overflow:hidden; }
         <p>Here's to more chaos, more memories, and more excuses for websites like this one to exist.</p>
         <p><em>I wouldn't trade this mess for anything. 🧡</em></p>
       </div>
-      <p class="finale-sign">— Nishant 🧡</p>
+      <p class="finale-sign">— Vishu 🧡</p>
       <div class="btn-row">
         <button class="btn btn-primary" id="toGameBtn">One More Thing →</button>
         <button class="btn btn-ghost" id="restartBtn1">🔄 Start Over</button>
       </div>
+    </div>
+  </section>
+
+  <!-- SCENE · CERTIFICATE -->
+  <section class="scene" id="scene-certificate">
+    <div class="scene-inner">
+      <p class="eyebrow">Official Documentation</p>
+      <h1 class="scene-title">Certificate of Certified Best Friendship</h1>
+      <div class="cert-card">
+        <span class="cert-seal">🏅</span>
+        <p class="cert-line">This is to certify that</p>
+        <p class="cert-name">KUKU</p>
+        <p class="cert-line">has officially fulfilled, exceeded, and occasionally weaponized every requirement of being my Certified Best Friend — as verified by the Museum of Us Diagnostics Team (a team of one, mildly biased).</p>
+        <div class="cert-details">
+          <div><span>Status</span><strong>Approved ✅</strong></div>
+          <div><span>Friendship Level</span><strong>Chaotic Good 😇</strong></div>
+          <div><span>Validity</span><strong>Lifetime</strong></div>
+          <div><span>Certificate No.</span><strong>#BF-0001</strong></div>
+        </div>
+        <p class="cert-sign">Signed, sealed, a little emotional — Vishu 🧡</p>
+      </div>
+      <button class="btn btn-primary" id="certContinueBtn">One Actual Last Thing →</button>
     </div>
   </section>
 
@@ -643,6 +735,44 @@ body.modal-open{ overflow:hidden; }
 
 <script>
 /* ══════════════════════════════════════════════════════
+   📸 PHOTO LINKS — replace these with your own image links
+   ------------------------------------------------------
+   Right now every photo spot points to a placeholder image so
+   you can see exactly where each picture will land. Swap any
+   URL below for your real photo link and it shows up immediately
+   — no other code needs to change.
+
+   Using Google Drive? The old "uc?export=view" trick is broken
+   now (Google blocks it, returns a 403 error). Do this instead:
+   1. In Drive, right-click your photo → Share → "Anyone with the link"
+   2. Copy the link — looks like: https://drive.google.com/file/d/FILE_ID/view
+   3. Grab just the FILE_ID part (the long text between /d/ and /view)
+   4. Your working link is: https://drive.google.com/thumbnail?id=FILE_ID&sz=w1000
+
+   Heads up: Drive can occasionally rate-limit a page that embeds
+   10+ images at once. If a few photos stop loading after you
+   publish, host those on imgur.com or postimages.org instead —
+   both give free, reliable direct links.
+══════════════════════════════════════════════════════ */
+const exhibitPhotoLinks = {
+  1: 'https://share.google/1tLTsscLujTnfM5JV/500x500/3f2210/FFD23F?text=Exhibit+001',
+  2: 'https://placehold.co/500x500/3f2210/FFD23F?text=Exhibit+002',
+  3: 'https://placehold.co/500x500/3f2210/FFD23F?text=Exhibit+003'
+};
+const galleryPhotoLinks = [
+  'https://placehold.co/500x500/3f2210/FFD23F?text=Memory+01',
+  'https://placehold.co/500x500/3f2210/FFD23F?text=Memory+02',
+  'https://placehold.co/500x500/3f2210/FFD23F?text=Memory+03',
+  'https://placehold.co/500x500/3f2210/FFD23F?text=Memory+04',
+  'https://placehold.co/500x500/3f2210/FFD23F?text=Memory+05',
+  'https://placehold.co/500x500/3f2210/FFD23F?text=Memory+06',
+  'https://placehold.co/500x500/3f2210/FFD23F?text=Memory+07',
+  'https://placehold.co/500x500/3f2210/FFD23F?text=Memory+08',
+  'https://placehold.co/500x500/3f2210/FFD23F?text=Memory+09',
+  'https://placehold.co/500x500/3f2210/FFD23F?text=Memory+10'
+];
+
+/* ══════════════════════════════════════════════════════
    AMBIENT CANVAS PARTICLES
 ══════════════════════════════════════════════════════ */
 const ambCanvas = document.getElementById('ambientCanvas');
@@ -652,7 +782,7 @@ resizeCanvas();
 window.addEventListener('resize', resizeCanvas);
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const ambColors = ['#FF9F1C','#FFD23F','#E63950','#FFB347'];
+const ambColors = ['#FF9F1C','#FFD23F','#E63950','#FFB347','#2BB8A6','#9C6ADE'];
 const ambParticles = [];
 
 class AmbPetal{
@@ -767,7 +897,7 @@ function playCelebration(){
 /* ══════════════════════════════════════════════════════
    SCENE MANAGER
 ══════════════════════════════════════════════════════ */
-const sceneOrder = ['scene-inbox','scene-door','scene-consent','scene-museum','scene-red','scene-checks','scene-result','scene-gallery','scene-finale'];
+const sceneOrder = ['scene-inbox','scene-door','scene-consent','scene-museum','scene-red','scene-checks','scene-result','scene-gallery','scene-wrapped','scene-finale'];
 
 function buildProgressDots(){
   const wrap = document.getElementById('progressDots');
@@ -796,15 +926,15 @@ function showScene(id){
 }
 
 function onSceneEnter(id){
-  if(id==='scene-result'){
-    setTimeout(()=>openModal('refundModal'), 700);
-  }
   if(id==='scene-finale'){
     burst(46, ['🌼','🧡','❤️','🎉','🌻','💛'], document.querySelector('#scene-finale .scene-inner'));
     playCelebration();
   }
   if(id==='scene-gallery'){
     renderGallery();
+  }
+  if(id==='scene-wrapped'){
+    renderWrapped();
   }
 }
 
@@ -892,8 +1022,20 @@ const exhibitDefaults = {
   3:{ title:'Exhibit No. 003', sub:'Proof', caption:"The exact moment I knew this friendship was a keeper." }
 };
 let exhibitCaptions = { 1:exhibitDefaults[1].caption, 2:exhibitDefaults[2].caption, 3:exhibitDefaults[3].caption };
-let exhibitImages = { 1:null, 2:null, 3:null };
+let exhibitImages = { 1:exhibitPhotoLinks[1], 2:exhibitPhotoLinks[2], 3:exhibitPhotoLinks[3] };
 let currentExhibit = null;
+
+function renderExhibitCard(n){
+  const card = document.querySelector('.exhibit-card[data-exhibit="'+n+'"]');
+  if(exhibitImages[n]){
+    card.style.backgroundImage = 'url('+exhibitImages[n]+')';
+    card.classList.add('has-img');
+  } else {
+    card.style.backgroundImage = 'none';
+    card.classList.remove('has-img');
+  }
+}
+[1,2,3].forEach(renderExhibitCard);
 
 function openExhibit(n){
   currentExhibit = n;
@@ -999,6 +1141,7 @@ document.getElementById('seeResultsBtnInner').onclick = ()=>showScene('scene-res
 /* ══════════════════════════════════════════════════════
    SCENE 7 — RESULT / REFUND MODAL
 ══════════════════════════════════════════════════════ */
+document.getElementById('resultNextBtn').onclick = ()=>openModal('refundModal');
 document.getElementById('acceptFriendshipBtn').onclick = ()=>{
   closeModal('refundModal');
   showScene('scene-gallery');
@@ -1007,7 +1150,7 @@ document.getElementById('acceptFriendshipBtn').onclick = ()=>{
 /* ══════════════════════════════════════════════════════
    SCENE 8 — GALLERY
 ══════════════════════════════════════════════════════ */
-const galleryImages = new Array(10).fill(null);
+const galleryImages = galleryPhotoLinks.slice();
 let galleryIndex = 0;
 
 function buildGalleryDots(){
@@ -1054,12 +1197,48 @@ gSlide.addEventListener('touchend', e=>{
   if(Math.abs(dx) > 45){ dx<0 ? document.getElementById('galleryNext').click() : document.getElementById('galleryPrev').click(); }
 });
 
-document.getElementById('galleryContinue').onclick = ()=>showScene('scene-finale');
+document.getElementById('galleryContinue').onclick = ()=>showScene('scene-wrapped');
+
+/* ══════════════════════════════════════════════════════
+   SCENE · FRIENDSHIP WRAPPED
+══════════════════════════════════════════════════════ */
+const wrappedStats = [
+  { num:'1,247', label:"Messages that just sent GIF'", grad:'linear-gradient(135deg,#E63950,#FF9F1C)' },
+  { num:'89', label:'Times you said "ok" while still lying in bed', grad:'linear-gradient(135deg,#FF9F1C,#FFD23F)' },
+  { num:'∞', label:'Inside jokes nobody else will ever understand', grad:'linear-gradient(135deg,#2BB8A6,#6B8E4E)' },
+  { num:'∞', label:'Phone call about literally nothing', grad:'linear-gradient(135deg,#9C6ADE,#E63950)' },
+  { num:'0', label:'Times you stayed mad at me for more than a day', grad:'linear-gradient(135deg,#2BB8A6,#9C6ADE)' },
+  { num:'100%', label:"Chance you're smiling reading this right now", grad:'linear-gradient(135deg,#FFD23F,#E63950)' }
+];
+let wrappedIndex = 0;
+function renderWrapped(){
+  const s = wrappedStats[wrappedIndex];
+  document.getElementById('wrappedNum').textContent = s.num;
+  document.getElementById('wrappedLabel').textContent = s.label;
+  document.getElementById('wrappedCard').style.background = s.grad;
+  document.querySelectorAll('.wdot').forEach((d,i)=>d.classList.toggle('active', i===wrappedIndex));
+}
+function buildWrappedDots(){
+  const wrap = document.getElementById('wrappedDots');
+  wrap.innerHTML = wrappedStats.map((_,i)=>'<span class="wdot" data-i="'+i+'"></span>').join('');
+  document.querySelectorAll('.wdot').forEach(dot=>{
+    dot.addEventListener('click', ()=>{ wrappedIndex = Number(dot.dataset.i); renderWrapped(); playPop(600); });
+  });
+}
+buildWrappedDots();
+document.getElementById('wrappedPrev').onclick = ()=>{ wrappedIndex = (wrappedIndex + wrappedStats.length - 1) % wrappedStats.length; renderWrapped(); playPop(500); };
+document.getElementById('wrappedNext').onclick = ()=>{ wrappedIndex = (wrappedIndex + 1) % wrappedStats.length; renderWrapped(); playPop(680); };
+document.getElementById('wrappedContinue').onclick = ()=>showScene('scene-finale');
 
 /* ══════════════════════════════════════════════════════
    SCENE 9 — FINALE
 ══════════════════════════════════════════════════════ */
-document.getElementById('toGameBtn').onclick = ()=>showScene('scene-game');
+document.getElementById('toGameBtn').onclick = ()=>showScene('scene-certificate');
+
+/* ══════════════════════════════════════════════════════
+   SCENE · CERTIFICATE
+══════════════════════════════════════════════════════ */
+document.getElementById('certContinueBtn').onclick = ()=>showScene('scene-game');
 
 /* ══════════════════════════════════════════════════════
    SCENE 10 — GAME
@@ -1096,6 +1275,7 @@ document.getElementById('gameResetBtn').onclick = ()=>{ gameTaps=0; updateGameLe
 ══════════════════════════════════════════════════════ */
 function restartAll(){
   galleryIndex = 0;
+  wrappedIndex = 0;
   gameTaps = 0;
   updateGameLevel();
   showScene('scene-inbox');
